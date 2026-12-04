@@ -6,7 +6,7 @@ const CONFIG = {
   ca: "", // paste the Solana contract address here, e.g. "7xKX...pump"
   links: {
     buy: "https://pump.fun",
-    x: "https://x.com",
+    x: "https://x.com/stewardworld_",
     chart: "https://dexscreener.com/solana",
   },
 };
