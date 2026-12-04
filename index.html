@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Steward ($STEWARD) · Half Evil Genius, Half Grump</title>
+  <meta name="description" content="Steward = Stewie + Squidward. A football-headed evil genius with tentacles, a clarinet and zero patience. $STEWARD on Solana." />
+  <meta name="theme-color" content="#2baed6" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:title" content="Steward ($STEWARD)" />
+  <meta property="og:description" content="Half evil baby genius. Half miserable clarinet virtuoso. 100% on Solana." />
+  <meta property="og:image" content="assets/banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Luckiest+Guy&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ SHARED SVG SYMBOLS ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fish" viewBox="0 0 124 84">
+      <path d="M96 42 L121 20 L116 42 L121 64 Z" fill="currentColor" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M8 42 C 20 8, 78 6, 98 42 C 78 78, 20 76, 8 42 Z" fill="currentColor" stroke="#1b1b1b" stroke-width="5"/>
+      <path d="M52 22 C 62 30, 62 54, 52 62" fill="none" stroke="#1b1b1b" stroke-width="3" opacity=".35"/>
+      <circle cx="32" cy="34" r="10" fill="#fff" stroke="#1b1b1b" stroke-width="4"/>
+      <circle cx="29" cy="35" r="4.5" fill="#1b1b1b"/>
+      <path d="M14 52 Q 20 48 24 53" fill="none" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="tomato" viewBox="0 0 60 60">
+      <circle cx="30" cy="33" r="23" fill="#ff3b30" stroke="#1b1b1b" stroke-width="4"/>
+      <path d="M18 24 Q 22 18 28 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <path d="M30 12 L24 4 L30 9 L36 3 L34 12 L42 10 L33 16 L27 16 L18 10 Z" fill="#3fa34d" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="football" viewBox="0 0 120 80">
+      <ellipse cx="60" cy="40" rx="54" ry="32" fill="#9a5b2e" stroke="#1b1b1b" stroke-width="5"/>
+      <path d="M18 26 Q 14 40 18 54 M102 26 Q 106 40 102 54" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M38 40 H82" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M46 33 V47 M54 33 V47 M62 33 V47 M70 33 V47" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mini-clarinet" viewBox="0 0 140 30">
+      <path d="M2 13 L14 11 L14 19 L2 17 Z" fill="#151515"/>
+      <rect x="14" y="9" width="5" height="12" fill="#dcdcdc" stroke="#1b1b1b" stroke-width="2"/>
+      <rect x="19" y="9.5" width="16" height="11" fill="#1d1d1d" stroke="#1b1b1b" stroke-width="2"/>
+      <rect x="35" y="10.5" width="78" height="9" fill="#262626" stroke="#1b1b1b" stroke-width="2"/>
+      <path d="M113 10.5 L138 2 L138 28 L113 19.5 Z" fill="#1d1d1d" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/>
+      <g fill="#e8e8e8"><circle cx="44" cy="15" r="2.6"/><circle cx="55" cy="15" r="2.6"/><circle cx="66" cy="15" r="2.6"/><circle cx="80" cy="15" r="2.6"/><circle cx="91" cy="15" r="2.6"/><circle cx="102" cy="15" r="2.6"/></g>
+    </symbol>
+    <g id="qCloud">
+      <circle cx="0" cy="0" r="58"/><circle cx="70" cy="-30" r="70"/><circle cx="150" cy="-4" r="60"/>
+      <circle cx="78" cy="24" r="54"/><circle cx="-52" cy="18" r="40"/><circle cx="208" cy="22" r="40"/>
+    </g>
+    <g id="flower">
+      <ellipse cx="0" cy="-36" rx="21" ry="32"/>
+      <ellipse cx="0" cy="-36" rx="21" ry="32" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-36" rx="21" ry="32" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-36" rx="21" ry="32" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-36" rx="21" ry="32" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-36" rx="21" ry="32" transform="rotate(300)"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-half loader-half--l"></div>
+  <div class="loader-half loader-half--r"></div>
+  <div class="loader-core">
+    <img src="assets/logo-256.png" alt="" class="loader-logo" />
+    <p class="loader-text">Steward is tuning his clarinet<span class="dots">...</span></p>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+    <p class="loader-sub" id="loaderSub">please hold. or don't. he doesn't care.</p>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="nav-brand">
+    <img src="assets/logo-256.png" alt="" width="40" height="40" />
+    <span>$STEWARD</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#lab">The Lab</a>
+    <a href="#cutaways">Cutaways</a>
+    <a href="#recital">Recital</a>
+    <a href="#episodes">Episodes</a>
+  </nav>
+  <button class="nav-sound" id="soundBtn" aria-label="Toggle sound" aria-pressed="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="nav-buy" data-link="buy" href="#" target="_blank" rel="noopener">Buy</a>
+</header>
+
+<main>
+<!-- ============ HERO: TWO WORLDS ============ -->
+<section class="hero" id="top">
+
+  <!-- WORLD 1 : QUAHOG-ISH SUBURBIA -->
+  <div class="world world--quahog">
+    <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="qSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6fc0f0"/><stop offset=".55" stop-color="#bde7ff"/><stop offset="1" stop-color="#fff0bf"/>
+        </linearGradient>
+        <pattern id="picket" width="44" height="96" patternUnits="userSpaceOnUse">
+          <path d="M10 96 V22 L22 6 L34 22 V96 Z" fill="#fffdf6" stroke="#1b1b1b" stroke-width="4"/>
+        </pattern>
+        <pattern id="lawn" width="120" height="120" patternUnits="userSpaceOnUse">
+          <rect width="60" height="120" fill="#6dbe45"/><rect x="60" width="60" height="120" fill="#62b03c"/>
+        </pattern>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#qSky)"/>
+
+      <!-- smug sun with sunglasses -->
+      <g class="q-sun" transform="translate(190 175)">
+        <g class="q-rays" stroke="#1b1b1b" stroke-width="6" stroke-linejoin="round" fill="#ffc93c">
+          <path d="M0 -140 L22 -92 L-22 -92 Z"/><path d="M0 140 L22 92 L-22 92 Z"/>
+          <path d="M-140 0 L-92 22 L-92 -22 Z"/><path d="M140 0 L92 22 L92 -22 Z"/>
+          <path d="M-99 -99 L-50 -80 L-80 -50 Z"/><path d="M99 99 L50 80 L80 50 Z"/>
+          <path d="M99 -99 L80 -50 L50 -80 Z"/><path d="M-99 99 L-80 50 L-50 80 Z"/>
+        </g>
+        <circle r="78" fill="#ffd84d" stroke="#1b1b1b" stroke-width="7"/>
+        <path d="M-58 -16 H58 L50 14 Q 34 26 14 12 L8 -2 H-8 L-14 12 Q -34 26 -50 14 Z" fill="#1b1b1b"/>
+        <path d="M-40 -8 L-26 -8" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-26 40 Q 4 58 32 34" fill="none" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"/>
+      </g>
+
+      <g class="q-cloud q-cloud--1"><g transform="translate(470 175) scale(.85)"><use href="#qCloud" fill="#fff" stroke="#1b1b1b" stroke-width="10"/><use href="#qCloud" fill="#fff"/></g></g>
+      <g class="q-cloud q-cloud--2"><g transform="translate(1110 120) scale(.62)"><use href="#qCloud" fill="#fff" stroke="#1b1b1b" stroke-width="12"/><use href="#qCloud" fill="#fff"/></g></g>
+      <g class="q-cloud q-cloud--3"><g transform="translate(820 320) scale(.45)"><use href="#qCloud" fill="#fff" stroke="#1b1b1b" stroke-width="14"/><use href="#qCloud" fill="#fff"/></g></g>
+      <g class="q-cloud q-cloud--1"><g transform="translate(1390 330) scale(.5)"><use href="#qCloud" fill="#fff" stroke="#1b1b1b" stroke-width="13"/><use href="#qCloud" fill="#fff"/></g></g>
+
+      <!-- distant hills -->
+      <path d="M0 700 Q 200 600 420 680 T 860 660 T 1260 650 T 1600 670 V1000 H0 Z" fill="#9ed36a" stroke="#1b1b1b" stroke-width="6"/>
+
+      <!-- house 1 -->
+      <g stroke="#1b1b1b" stroke-width="6" stroke-linejoin="round">
+        <rect x="70" y="610" width="290" height="250" fill="#f7e8c4"/>
+        <rect x="270" y="500" width="40" height="80" fill="#b5532f"/>
+        <path d="M40 620 L215 480 L390 620 Z" fill="#d6453a"/>
+        <rect x="100" y="660" width="76" height="70" fill="#9bd8f2"/><path d="M138 660 V730 M100 695 H176" fill="none"/>
+        <rect x="246" y="730" width="66" height="130" fill="#2e7d9a"/>
+        <circle cx="300" cy="798" r="5" fill="#ffd23f" stroke-width="3"/>
+        <rect x="186" y="560" width="58" height="44" fill="#9bd8f2"/>
+      </g>
+      <!-- tree -->
+      <g stroke="#1b1b1b" stroke-width="6">
+        <rect x="452" y="700" width="34" height="160" fill="#8a5a2b"/>
+        <g class="q-tree">
+          <g stroke-width="12"><circle cx="470" cy="640" r="70"/><circle cx="420" cy="690" r="50"/><circle cx="522" cy="690" r="52"/><circle cx="470" cy="580" r="52"/></g>
+          <g fill="#3e9b3f" stroke="none"><circle cx="470" cy="640" r="70"/><circle cx="420" cy="690" r="50"/><circle cx="522" cy="690" r="52"/><circle cx="470" cy="580" r="52"/></g>
+        </g>
+      </g>
+      <!-- house 2 (center, behind the star of the show) -->
+      <g stroke="#1b1b1b" stroke-width="6" stroke-linejoin="round">
+        <rect x="620" y="640" width="360" height="220" fill="#ffe08a"/>
+        <path d="M590 650 L800 520 L1010 650 Z" fill="#3e8e41"/>
+        <rect x="650" y="690" width="80" height="66" fill="#9bd8f2"/><path d="M690 690 V756 M650 723 H730" fill="none"/>
+        <rect x="870" y="690" width="80" height="66" fill="#9bd8f2"/><path d="M910 690 V756 M870 723 H950" fill="none"/>
+        <rect x="764" y="730" width="72" height="130" fill="#c0392b"/>
+      </g>
+      <!-- house 3 -->
+      <g stroke="#1b1b1b" stroke-width="6" stroke-linejoin="round">
+        <rect x="1090" y="600" width="300" height="260" fill="#a7d3e8"/>
+        <path d="M1060 610 L1240 470 L1420 610 Z" fill="#6b3f2a"/>
+        <rect x="1120" y="650" width="80" height="80" fill="#fff6c9"/><path d="M1160 650 V730 M1120 690 H1200" fill="none"/>
+        <rect x="1280" y="650" width="80" height="80" fill="#fff6c9"/><path d="M1320 650 V730 M1280 690 H1360" fill="none"/>
+        <rect x="1206" y="740" width="66" height="120" fill="#f2f2f2"/>
+      </g>
+      <!-- mailbox -->
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round">
+        <rect x="1468" y="790" width="12" height="80" fill="#8a5a2b"/>
+        <path d="M1440 760 H1500 V800 H1440 Z M1440 760 Q 1470 730 1500 760" fill="#2d6fb3"/>
+        <path d="M1500 770 V740 H1520 V752 H1508" fill="#e63946"/>
+      </g>
+      <!-- fence + lawn -->
+      <rect x="0" y="812" width="1600" height="12" fill="#fffdf6" stroke="#1b1b1b" stroke-width="4"/>
+      <rect x="0" y="790" width="1600" height="96" fill="url(#picket)"/>
+      <rect x="0" y="850" width="1600" height="12" fill="#fffdf6" stroke="#1b1b1b" stroke-width="4"/>
+      <rect x="-10" y="880" width="1620" height="130" fill="url(#lawn)" stroke="#1b1b1b" stroke-width="7"/>
+    </svg>
+
+    <!-- a plane towing a very important message -->
+    <div class="tow tow--plane" aria-hidden="true">
+      <svg class="tow-vehicle" viewBox="0 0 160 80">
+        <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round">
+          <path d="M18 40 Q 20 24 60 24 H120 Q 140 26 146 40 Q 140 54 120 56 H60 Q 20 56 18 40 Z" fill="#e63946"/>
+          <path d="M100 28 L132 4 L140 8 L124 30 Z" fill="#ffd23f"/>
+          <path d="M60 40 L90 74 L102 70 L88 40 Z" fill="#ffd23f"/>
+          <circle cx="44" cy="36" r="9" fill="#9bd8f2"/>
+          <rect x="6" y="24" width="10" height="32" rx="4" fill="#1b1b1b"/>
+        </g>
+        <path class="prop" d="M11 8 V72" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span class="tow-rope"></span>
+      <span class="tow-banner">BUY $STEWARD · NO REFUNDS · NO QUESTIONS</span>
+    </div>
+
+    <div class="hero-slot"><!-- hero content lives here -->
+      <div class="hero-content">
+        <p class="kicker"><b>$STEWARD</b> · now streaming on Solana</p>
+        <h1 class="title" aria-label="Steward">
+          <span style="--i:0">S</span><span style="--i:1">T</span><span style="--i:2">E</span><span style="--i:3">W</span><span style="--i:4">A</span><span style="--i:5">R</span><span style="--i:6">D</span>
+        </h1>
+        <div class="char">
+          <button class="char-frame" type="button" aria-label="Poke Steward">
+            <span class="frame-deco" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <img src="assets/logo.jpg" alt="Steward, a football-headed teal cephalopod in a yellow onesie" width="1024" height="1024" />
+          </button>
+          <div class="bubble" role="status" aria-live="polite">Poke me. I dare you.</div>
+        </div>
+        <p class="tagline">Half evil baby genius. Half miserable clarinet virtuoso.<br /><b>100% on Solana.</b></p>
+        <div class="ctas">
+          <a class="btn btn--main" data-link="buy" href="#" target="_blank" rel="noopener">Buy $STEWARD</a>
+          <a class="btn" data-link="x" href="#" target="_blank" rel="noopener">X / Twitter</a>
+          <a class="btn" data-link="chart" href="#" target="_blank" rel="noopener">Chart</a>
+        </div>
+        <button class="ca" type="button"><span class="ca-label">CA</span><span class="ca-value" data-ca>coming soon, peasant</span><span class="ca-copy">copy</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORLD 2 : UNDER THE SEA -->
+  <div class="world world--bikini" aria-hidden="true">
+    <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="bSea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7fe3f5"/><stop offset=".5" stop-color="#2baed6"/><stop offset="1" stop-color="#0f6e9e"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="1000" fill="url(#bSea)"/>
+      <g class="b-rays" fill="#fff">
+        <path d="M150 0 H260 L470 1000 H330 Z"/><path d="M620 0 H700 L860 1000 H760 Z"/>
+        <path d="M1050 0 H1180 L1320 1000 H1150 Z"/><path d="M1420 0 H1480 L1600 760 V1000 H1560 Z"/>
+      </g>
+      <!-- sky flowers -->
+      <g class="fl fl--a"><g transform="translate(150 130)"><use href="#flower" fill="#a9ecf7"/><circle r="17" fill="#e9fbff"/></g></g>
+      <g class="fl fl--b"><g transform="translate(420 300) scale(.7)"><use href="#flower" fill="#fdb7e3"/><circle r="17" fill="#fff0fa"/></g></g>
+      <g class="fl fl--c"><g transform="translate(760 110) scale(.8)"><use href="#flower" fill="#c9f07d"/><circle r="17" fill="#f6ffd9"/></g></g>
+      <g class="fl fl--a"><g transform="translate(1040 280) scale(.6)"><use href="#flower" fill="#fff"/><circle r="17" fill="#a9ecf7"/></g></g>
+      <g class="fl fl--b"><g transform="translate(1290 120) scale(.95)"><use href="#flower" fill="#b9a6f5"/><circle r="17" fill="#ece6ff"/></g></g>
+      <g class="fl fl--c"><g transform="translate(1500 330) scale(.55)"><use href="#flower" fill="#fdb7e3"/><circle r="17" fill="#fff"/></g></g>
+      <g class="fl fl--a"><g transform="translate(300 520) scale(.45)"><use href="#flower" fill="#c9f07d"/><circle r="17" fill="#fff"/></g></g>
+      <g class="fl fl--b"><g transform="translate(1180 520) scale(.5)"><use href="#flower" fill="#a9ecf7"/><circle r="17" fill="#fff"/></g></g>
+
+      <!-- jellyfish -->
+      <g class="jelly"><g transform="translate(1340 420)" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round">
+        <path d="M-20 18 q -8 20 4 36 q 10 16 -2 34 M0 18 q 8 22 -4 40 q -8 14 4 30 M20 18 q -6 18 6 34 q 8 14 -4 32" fill="none"/>
+        <path d="M-46 20 Q -46 -40 0 -40 Q 46 -40 46 20 Q 34 12 23 20 Q 12 12 0 20 Q -12 12 -23 20 Q -34 12 -46 20 Z" fill="#f79fd0"/>
+        <g fill="#fcd2ea" stroke="none"><circle cx="-16" cy="-16" r="7"/><circle cx="14" cy="-22" r="5"/><circle cx="22" cy="0" r="6"/></g>
+      </g></g>
+
+      <!-- rocks, kelp, coral, sand -->
+      <g class="kelp kelp--1"><path d="M80 900 C 40 820, 130 760, 80 680 C 40 610, 120 560, 90 470" fill="none" stroke="#1b1b1b" stroke-width="26" stroke-linecap="round"/><path d="M80 900 C 40 820, 130 760, 80 680 C 40 610, 120 560, 90 470" fill="none" stroke="#3fa34d" stroke-width="16" stroke-linecap="round"/></g>
+      <g class="kelp kelp--2"><path d="M140 900 C 180 830, 110 770, 150 700 C 190 640, 130 600, 160 550" fill="none" stroke="#1b1b1b" stroke-width="24" stroke-linecap="round"/><path d="M140 900 C 180 830, 110 770, 150 700 C 190 640, 130 600, 160 550" fill="none" stroke="#7bc950" stroke-width="14" stroke-linecap="round"/></g>
+      <g class="kelp kelp--1"><path d="M1480 900 C 1440 820, 1530 760, 1480 660 C 1440 590, 1520 540, 1490 450" fill="none" stroke="#1b1b1b" stroke-width="26" stroke-linecap="round"/><path d="M1480 900 C 1440 820, 1530 760, 1480 660 C 1440 590, 1520 540, 1490 450" fill="none" stroke="#3fa34d" stroke-width="16" stroke-linecap="round"/></g>
+      <g stroke="#1b1b1b" stroke-width="6" stroke-linejoin="round">
+        <path d="M260 880 Q 250 800 330 790 Q 420 780 430 860 Z" fill="#8f86b8"/>
+        <path d="M1160 880 Q 1170 770 1270 780 Q 1350 790 1350 880 Z" fill="#7c74a6"/>
+        <path d="M1220 800 Q 1240 790 1250 806" fill="none" stroke-width="4"/>
+      </g>
+      <g class="coral" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M560 890 V800 M560 840 L520 790 M520 790 V750 M560 820 L600 770 M600 770 L620 730 M600 770 L580 730" stroke="#1b1b1b" stroke-width="26"/>
+        <path d="M560 890 V800 M560 840 L520 790 M520 790 V750 M560 820 L600 770 M600 770 L620 730 M600 770 L580 730" stroke="#ff6f91" stroke-width="15"/>
+        <path d="M1030 890 V820 M1030 850 L1000 810 M1030 840 L1062 800 M1062 800 V770" stroke="#1b1b1b" stroke-width="24"/>
+        <path d="M1030 890 V820 M1030 850 L1000 810 M1030 840 L1062 800 M1062 800 V770" stroke="#ffa24d" stroke-width="13"/>
+      </g>
+      <path d="M-10 880 Q 200 840 400 880 T 800 876 T 1200 880 T 1610 870 V1010 H-10 Z" fill="#f4d79c" stroke="#1b1b1b" stroke-width="7"/>
+      <g fill="#e2c07f"><ellipse cx="120" cy="930" rx="18" ry="8"/><ellipse cx="420" cy="960" rx="12" ry="6"/><ellipse cx="700" cy="925" rx="16" ry="7"/><ellipse cx="980" cy="955" rx="20" ry="8"/><ellipse cx="1260" cy="930" rx="14" ry="6"/><ellipse cx="1500" cy="960" rx="18" ry="8"/></g>
+      <!-- starfish (a random one, not anyone you know) -->
+      <path d="M760 940 l10 -24 l10 24 l26 2 l-20 16 l8 26 l-24 -14 l-24 14 l8 -26 l-20 -16 Z" fill="#ff8a5c" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+      <g class="bubs" fill="none" stroke="#fff" stroke-width="4">
+        <circle class="bub" cx="240" cy="980" r="12" style="--d:7s;--dl:0s"/>
+        <circle class="bub" cx="380" cy="980" r="7" style="--d:6s;--dl:1.6s"/>
+        <circle class="bub" cx="620" cy="980" r="15" style="--d:9s;--dl:.4s"/>
+        <circle class="bub" cx="900" cy="980" r="9" style="--d:6.5s;--dl:2.2s"/>
+        <circle class="bub" cx="1100" cy="980" r="13" style="--d:8s;--dl:3.1s"/>
+        <circle class="bub" cx="1250" cy="980" r="6" style="--d:5.5s;--dl:1s"/>
+        <circle class="bub" cx="1420" cy="980" r="11" style="--d:7.5s;--dl:2.8s"/>
+        <circle class="bub" cx="80" cy="980" r="8" style="--d:6s;--dl:4s"/>
+      </g>
+    </svg>
+
+    <!-- a fish towing an equally important message -->
+    <div class="tow tow--fish">
+      <svg class="tow-vehicle" viewBox="0 0 124 84" style="color:#ffd23f"><use href="#fish"/></svg>
+      <span class="tow-rope"></span>
+      <span class="tow-banner">SELL? NOT ON MY WATCH · HODL OR CLARINET</span>
+    </div>
+
+    <div class="hero-slot"><!-- cloned from world 1 by JS --></div>
+  </div>
+
+  <svg class="seam" aria-hidden="true"><path class="seam-out"/><path class="seam-in"/></svg>
+  <button class="seam-knob" type="button" aria-label="Drag to switch worlds">
+    <svg viewBox="0 0 40 20" width="34" height="17" aria-hidden="true"><path d="M14 3 L4 10 L14 17 M26 3 L36 10 L26 17" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <p class="world-tag world-tag--l" aria-hidden="true">QUAHOG-ISH</p>
+  <p class="world-tag world-tag--r" aria-hidden="true">BIKINI-ISH</p>
+</section>
+
+<!-- ============ TAPES ============ -->
+<div class="tapes" aria-hidden="true">
+  <div class="tape tape--fg"><div class="tape-track">
+    <span>$STEWARD</span><span>HALF GENIUS</span><span>HALF GRUMP</span><span>FULL SOLANA</span><span>MOTHER MUST NEVER KNOW</span><span>NO REFUNDS</span>
+    <span>$STEWARD</span><span>HALF GENIUS</span><span>HALF GRUMP</span><span>FULL SOLANA</span><span>MOTHER MUST NEVER KNOW</span><span>NO REFUNDS</span>
+  </div></div>
+  <div class="tape tape--sb"><div class="tape-track">
+    <span>NOW PERFORMING: 4-HOUR CLARINET SOLO</span><span>EARPLUGS SOLD SEPARATELY</span><span>$STEWARD</span><span>TENTACLES UP</span>
+    <span>NOW PERFORMING: 4-HOUR CLARINET SOLO</span><span>EARPLUGS SOLD SEPARATELY</span><span>$STEWARD</span><span>TENTACLES UP</span>
+  </div></div>
+</div>
+
+<!-- ============ LAB ============ -->
+<section class="sec sec--lab" id="lab" data-world="quahog">
+  <div class="sec-head" data-reveal>
+    <span class="stamp">TOP SECRET</span>
+    <h2>Exhibit A: <em>The Formula</em></h2>
+    <p class="marker">Lab notes of a deeply irritated genius. Do NOT show Mother.</p>
+  </div>
+
+  <div class="blueprint" data-reveal>
+    <figure class="paper">
+      <span class="tape-bit tape-bit--1"></span><span class="tape-bit tape-bit--2"></span>
+      <div class="paper-img">
+        <img src="assets/banner.jpg" alt="Stewie plus Squidward equals Steward" width="1792" height="597" />
+        <button class="pin" style="--x:26%;--y:30%" data-n="1" aria-label="Note 1">1</button>
+        <button class="pin" style="--x:27%;--y:72%" data-n="2" aria-label="Note 2">2</button>
+        <button class="pin" style="--x:50.5%;--y:30%" data-n="3" aria-label="Note 3">3</button>
+        <button class="pin" style="--x:51%;--y:82%" data-n="4" aria-label="Note 4">4</button>
+        <button class="pin" style="--x:75%;--y:30%" data-n="5" aria-label="Note 5">5</button>
+        <button class="pin" style="--x:68.8%;--y:70%" data-n="6" aria-label="Note 6">6</button>
+      </div>
+      <figcaption class="marker">fig. 1: science, regrettably.</figcaption>
+    </figure>
+    <ol class="notes">
+      <li data-n="1"><b>1</b> Football-shaped skull. Aerodynamic. Holds exactly one evil plan at a time.</li>
+      <li data-n="2"><b>2</b> Overalls: confiscated for "security reasons".</li>
+      <li data-n="3"><b>3</b> The nose. Load-bearing. Do not touch the nose.</li>
+      <li data-n="4"><b>4</b> Legs: long. Patience: short.</li>
+      <li data-n="5"><b>5</b> Final form. Big brain. Even bigger disappointment in all of you.</li>
+      <li data-n="6"><b>6</b> Purple suction fingers. Medically incapable of paper hands.</li>
+    </ol>
+  </div>
+
+  <div class="machine" id="machine" data-reveal>
+    <div class="machine-plate">FUSION-O-MATIC <b>3000</b></div>
+    <div class="m-row">
+      <div class="tank tank--a">
+        <div class="liquid"><i></i><i></i><i></i></div>
+        <svg class="tank-item" viewBox="0 0 120 80"><use href="#football"/></svg>
+        <span class="tank-label">1× Evil Baby Genius</span>
+      </div>
+      <div class="pipe"><span>+</span></div>
+      <div class="tank tank--b">
+        <div class="liquid"><i></i><i></i><i></i></div>
+        <svg class="tank-item tank-item--clar" viewBox="0 0 140 30"><use href="#mini-clarinet"/></svg>
+        <span class="tank-label">1× Grumpy Cephalopod</span>
+      </div>
+      <div class="pipe"></div>
+      <div class="core">
+        <div class="lights"><i></i><i></i><i></i><i></i><i></i></div>
+        <svg class="dial" viewBox="0 0 100 60" aria-hidden="true">
+          <path d="M10 55 A40 40 0 0 1 90 55" fill="#fff" stroke="#1b1b1b" stroke-width="5"/>
+          <path d="M70 22 A40 40 0 0 1 90 55" fill="none" stroke="#e63946" stroke-width="8"/>
+          <text x="14" y="50" font-size="9" font-family="Fredoka" font-weight="700">meh</text>
+          <text x="70" y="50" font-size="9" font-family="Fredoka" font-weight="700">ugh</text>
+          <g class="needle"><path d="M50 55 L48 18 L52 18 Z" fill="#1b1b1b"/></g>
+          <circle cx="50" cy="55" r="6" fill="#1b1b1b"/>
+        </svg>
+        <p class="screen" id="mStatus">READY. REGRETTABLY.</p>
+        <button class="lever" id="lever" type="button" aria-label="Pull the lever"><span class="lever-stick"><span class="lever-ball"></span></span><span class="lever-base"></span></button>
+        <span class="pull-me marker">pull me</span>
+      </div>
+      <div class="pipe"></div>
+      <div class="tank tank--out">
+        <div class="liquid"><i></i><i></i><i></i></div>
+        <span class="qmark">?</span>
+        <img src="assets/steward-cutout.png" alt="" class="out-img" width="444" height="560" />
+        <span class="tank-label">1× Steward</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUTAWAYS ============ -->
+<section class="sec sec--living" id="cutaways" data-world="quahog">
+  <svg class="divider divider--zig" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1200 V12 L1170 34 L1140 12 L1110 34 L1080 12 L1050 34 L1020 12 L990 34 L960 12 L930 34 L900 12 L870 34 L840 12 L810 34 L780 12 L750 34 L720 12 L690 34 L660 12 L630 34 L600 12 L570 34 L540 12 L510 34 L480 12 L450 34 L420 12 L390 34 L360 12 L330 34 L300 12 L270 34 L240 12 L210 34 L180 12 L150 34 L120 12 L90 34 L60 12 L30 34 L0 12 Z"/></svg>
+  <div class="sec-head" data-reveal>
+    <h2>Cutaway <em>Gags</em></h2>
+    <p class="marker">"This is like that time..." (you will not remember it, it never happened)</p>
+  </div>
+
+  <div class="tv-wrap" data-reveal>
+    <div class="tv">
+      <span class="tv-ant tv-ant--l"></span><span class="tv-ant tv-ant--r"></span>
+      <div class="tv-body">
+        <div class="tv-screen">
+          <div class="gag">
+            <span class="gag-kicker" id="gagKicker">CH 01 · FLASHBACK</span>
+            <p class="gag-text" id="gagText">Remember when Steward rugged his own lemonade stand? Neither does the lemonade.</p>
+          </div>
+          <canvas class="static" id="static" width="160" height="120"></canvas>
+          <span class="scanlines"></span>
+        </div>
+        <div class="tv-panel">
+          <button class="knob" id="knob" type="button" aria-label="Change channel"><i></i></button>
+          <span class="tv-ch" id="tvCh">01</span>
+          <span class="tv-grill"></span>
+          <button class="knob knob--sm" id="knob2" type="button" aria-label="Change channel"><i></i></button>
+        </div>
+      </div>
+      <span class="tv-leg tv-leg--l"></span><span class="tv-leg tv-leg--r"></span>
+    </div>
+    <button class="btn btn--fg" id="nextGag" type="button">Change the channel</button>
+  </div>
+  <div class="couch" aria-hidden="true"></div>
+</section>
+
+<!-- ============ RECITAL ============ -->
+<section class="sec sec--stage" id="recital" data-world="bikini">
+  <svg class="divider divider--wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1200 V30 Q 1150 60 1100 30 T 1000 30 T 900 30 T 800 30 T 700 30 T 600 30 T 500 30 T 400 30 T 300 30 T 200 30 T 100 30 T 0 30 Z"/></svg>
+  <div class="curtain curtain--l" aria-hidden="true"></div>
+  <div class="curtain curtain--r" aria-hidden="true"></div>
+  <div class="valance" aria-hidden="true"></div>
+
+  <div class="sign" data-reveal>
+    <span class="bulbs" aria-hidden="true"></span>
+    <small>TONIGHT ONLY · ATTENDANCE MANDATORY</small>
+    <h2>A Clarinet Recital</h2>
+    <small>by STEWARD · conducted by nobody</small>
+  </div>
+
+  <div class="stage" data-reveal>
+    <div class="spot" aria-hidden="true"></div>
+    <div class="big-clar" id="bigClar">
+      <svg class="big-clar-body" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 48 L74 38 L74 72 L6 62 Z" fill="#141414" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="74" y="34" width="20" height="42" fill="#dcdcdc" stroke="#1b1b1b" stroke-width="5"/>
+        <rect x="94" y="36" width="80" height="38" fill="#1f1f1f" stroke="#1b1b1b" stroke-width="5"/>
+        <rect x="174" y="34" width="14" height="42" fill="#dcdcdc" stroke="#1b1b1b" stroke-width="5"/>
+        <rect x="188" y="39" width="652" height="32" fill="#262626" stroke="#1b1b1b" stroke-width="5"/>
+        <path d="M200 46 H828" stroke="#5c5c5c" stroke-width="4" stroke-linecap="round"/>
+        <rect x="500" y="35" width="12" height="40" fill="#dcdcdc" stroke="#1b1b1b" stroke-width="5"/>
+        <path d="M840 39 L990 4 L990 106 L840 71 Z" fill="#1f1f1f" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="982" y="2" width="14" height="106" fill="#dcdcdc" stroke="#1b1b1b" stroke-width="5"/>
+      </svg>
+      <div class="keys" id="keys"></div>
+      <div class="bell-out" id="bellOut" aria-hidden="true"></div>
+    </div>
+    <p class="hint">Click the keys or press <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd>. Talent sold separately.</p>
+    <div class="stage-ctrls">
+      <button class="btn btn--sb" id="masterpiece" type="button">Perform my masterpiece</button>
+      <div class="mood"><span>Audience mood:</span> <b id="mood">Polite</b><div class="mood-bar"><i id="moodBar"></i></div></div>
+    </div>
+  </div>
+
+  <div class="audience" id="audience" aria-hidden="true"></div>
+  <div class="tomatoes" id="tomatoes" aria-hidden="true"></div>
+</section>
+
+<!-- ============ EPISODES ============ -->
+<section class="sec sec--guide" id="episodes" data-world="mixed">
+  <div class="sec-head" data-reveal>
+    <h2>Episode <em>Guide</em></h2>
+    <p class="marker">Season 1 · Rated TV-STW (Steward's discretion advised). Tap a card for the plot.</p>
+  </div>
+  <div class="eps" id="eps"></div>
+</section>
+
+<!-- ============ TIME CARD ============ -->
+<section class="timecard" data-world="bikini" aria-label="Meanwhile">
+  <div class="timecard-burst" aria-hidden="true"></div>
+  <p class="timecard-text" data-reveal><span>Meanwhile,</span><span>on Solana...</span></p>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" data-world="bikini">
+  <div class="foot-inner">
+    <img src="assets/logo-256.png" alt="" class="foot-logo" width="140" height="140" />
+    <p class="foot-title">$STEWARD</p>
+    <p class="foot-line">Thank you for attending tonight's performance. Please exit through the gift shop. There is no gift shop.</p>
+    <div class="ctas ctas--foot">
+      <a class="btn btn--main" data-link="buy" href="#" target="_blank" rel="noopener">Buy $STEWARD</a>
+      <a class="btn" data-link="x" href="#" target="_blank" rel="noopener">X / Twitter</a>
+      <a class="btn" data-link="chart" href="#" target="_blank" rel="noopener">Chart</a>
+    </div>
+    <button class="ca ca--foot" type="button"><span class="ca-label">CA</span><span class="ca-value" data-ca>coming soon, peasant</span><span class="ca-copy">copy</span></button>
+    <p class="disclaimer">$STEWARD is a memecoin made for fun. It has no intrinsic value, no roadmap, no team of financial wizards and absolutely no expectation of financial return. Parody fan project, not affiliated with any TV network, studio, cartoon character, or anyone's mother. Crypto is risky. Steward is riskier.</p>
+  </div>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
